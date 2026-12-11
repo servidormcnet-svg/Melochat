@@ -117,7 +117,8 @@ public void onEnable() {
                 .serialize(message)
         )
     ).append(after)
-);  
+); 
+        
     private String applyPlaceholders(Player player, String text) {
     if (text == null || text.isEmpty()) {
         return text;
