@@ -1,0 +1,17 @@
+name: MelonChat
+version: 1.0.3
+main: com.meloncraft.melonchat.MelonChat
+api-version: '26.3'
+softdepend:
+  - PlaceholderAPI
+  - LuckPerms
+
+commands:
+  melonchat:
+    description: Recargar MelonChat
+    usage: /melonchat reload
+    permission: melonchat.admin
+
+permissions:
+  melonchat.admin:
+    default: op
