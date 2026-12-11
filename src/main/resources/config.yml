@@ -1,0 +1,3 @@
+display: '&8[&#FF3333🗡&f%statistic_player_kills%&8] &8[&#FFDC7E☠&f%statistic_deaths%&8] &8[%uclans_hasclan_formated%&8] %luckperms_prefix% {displayName}'
+
+message-format: ' &8» &f{message}'
