@@ -110,9 +110,14 @@ public void onEnable() {
             : Component.empty();
 
         event.renderer((source, displayName, message, viewer) ->
-            before.append(message).append(after)
-        );
-    }
+    before.append(
+        colorize(
+            net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer
+                .plainText()
+                .serialize(message)
+        )
+    ).append(after)
+);
     
     private String applyPlaceholders(Player player, String text) {
     if (text == null || text.isEmpty()) {
