@@ -1,7 +1,12 @@
+
 name: MelonChat
-version: 1.0.3
+version: 1.0.4
 main: com.meloncraft.melonchat.MelonChat
 api-version: '26.3'
+
+depend:
+  - UltimateClans
+
 softdepend:
   - PlaceholderAPI
   - LuckPerms
@@ -15,3 +20,4 @@ commands:
 permissions:
   melonchat.admin:
     default: op
+    
