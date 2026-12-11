@@ -1,3 +1,12 @@
-display: '&8[&#FF3333🗡&f%statistic_player_kills%&8] &8[&#FFDC7E☠&f%statistic_deaths%&8] &8[%uclans_hasclan_formated%&8] %luckperms_prefix% {displayName}'
+display: '&8[&#FF3333🗡&f%statistic_player_kills%&8] &8[&#FFDC7E☠&f%statistic_deaths%&8] &r%luckperms_prefix% &r&f{displayName}'
 
-message-format: ' &8» &f{message}'
+message-format: ' &7» &r&f{message}'
+
+rank-colors:
+  owner: "&c"
+  admin: "&#FF8800"
+  melo+:
+  melo:
+  vip+: "&e"
+  vip: "&#00FF00"
+  default: "&f"
