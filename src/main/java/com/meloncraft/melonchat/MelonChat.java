@@ -109,15 +109,15 @@ public void onEnable() {
             ? colorize(parts[1])
             : Component.empty();
         
-        event.renderer((source, displayName, message, viewer) ->
-    before.append(
-        colorize(
-            net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer
-                .plainText()
-                .serialize(message)
-        )
-    .append(after)
-); 
+        event.renderer((source, displayName, message, viewer) -> {
+    String texto = net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer
+            .plainText()
+            .serialize(message);
+
+    Component mensajeConColor = colorize(texto);
+
+    return before.append(mensajeConColor).append(after);
+});
         
     private String applyPlaceholders(Player player, String text) {
     if (text == null || text.isEmpty()) {
