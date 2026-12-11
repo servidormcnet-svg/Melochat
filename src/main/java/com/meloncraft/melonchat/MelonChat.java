@@ -98,26 +98,20 @@ public final class MelonChat extends JavaPlugin implements Listener {
             before.append(message).append(after)
         );
     }
-
     
 private String applyPlaceholders(Player player, String text) {
+    if (text == null || text.isEmpty()) {
+        return text;
+    }
+
     if (!Bukkit.getPluginManager()
             .isPluginEnabled("PlaceholderAPI")) {
         return text;
     }
 
     try {
-        Class<?> papi = Class.forName(
-            "me.clip.placeholderapi.PlaceholderAPI"
-        );
-
-        java.lang.reflect.Method method = papi.getMethod(
-            "setPlaceholders",
-            Player.class,
-            String.class
-        );
-
-        return (String) method.invoke(null, player, text);
+        return me.clip.placeholderapi.PlaceholderAPI
+            .setPlaceholders(player, text);
 
     } catch (Exception e) {
         getLogger().warning(
@@ -125,7 +119,7 @@ private String applyPlaceholders(Player player, String text) {
         );
         return text;
     }
-}  
+}
 
     private String luckPermsMeta(Player player, String key) {
 
