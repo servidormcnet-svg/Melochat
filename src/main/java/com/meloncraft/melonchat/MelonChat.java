@@ -114,7 +114,7 @@ public void onEnable() {
         );
     }
     
-private String applyPlaceholders(Player player, String text) {
+    private String applyPlaceholders(Player player, String text) {
     if (text == null || text.isEmpty()) {
         return text;
     }
