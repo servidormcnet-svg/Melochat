@@ -108,7 +108,7 @@ public void onEnable() {
         Component after = parts.length > 1
             ? colorize(parts[1])
             : Component.empty();
-
+        
         event.renderer((source, displayName, message, viewer) ->
     before.append(
         colorize(
@@ -116,7 +116,7 @@ public void onEnable() {
                 .plainText()
                 .serialize(message)
         )
-    ).append(after)
+    .append(after)
 ); 
         
     private String applyPlaceholders(Player player, String text) {
