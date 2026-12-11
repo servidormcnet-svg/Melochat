@@ -1,5 +1,5 @@
 
-name: Build MelonChat 
+name: Build MelonChat
 
 on:
   workflow_dispatch:
