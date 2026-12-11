@@ -109,14 +109,14 @@ public void onEnable() {
             ? colorize(parts[1])
             : Component.empty();
         
-        event.renderer((source, displayName, message, viewer) -> {
+        String messageColor = getMessageColor(player);
+
+event.renderer((source, displayName, message, viewer) -> {
     String texto = net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer
             .plainText()
             .serialize(message);
 
-    Component mensajeConColor = colorize(texto);
-
-    return before.append(mensajeConColor).append(after);
+    return before.append(colorize(messageColor + texto)).append(after);
 });
         
     private String applyPlaceholders(Player player, String text) {
@@ -177,6 +177,26 @@ public void onEnable() {
         } catch (Exception e) {
             return "";
         }
+    }
+    private String getMessageColor(Player player) {
+    try {
+        LuckPerms luckPerms = LuckPermsProvider.get();
+
+        String group = luckPerms
+                .getPlayerAdapter(Player.class)
+                .getUser(player)
+                .getPrimaryGroup();
+
+        String path = "rank-colors." + group.toLowerCase(Locale.ROOT);
+
+        return getConfig().getString(
+                path,
+                getConfig().getString("rank-colors.default", "&f")
+        );
+
+    } catch (Exception e) {
+        return getConfig().getString("rank-colors.default", "&f");
+    }
     }
 
     private Component colorize(String input) {
