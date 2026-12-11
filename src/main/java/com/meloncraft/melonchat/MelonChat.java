@@ -50,11 +50,26 @@ public final class MelonChat extends JavaPlugin implements Listener {
     );
 
     @Override
-    public void onEnable() {
-        saveDefaultConfig();
-        Bukkit.getPluginManager().registerEvents(this, this);
-        getLogger().info("MelonChat activado correctamente.");
+public void onEnable() {
+    saveDefaultConfig();
+
+    if (!Bukkit.getPluginManager()
+            .isPluginEnabled("UltimateClans")) {
+        getLogger().severe(
+            "UltimateClans no está instalado."
+        );
+        Bukkit.getPluginManager().disablePlugin(this);
+        return;
     }
+
+    getLogger().info(
+        "Integración con UltimateClans activada."
+    );
+
+    Bukkit.getPluginManager().registerEvents(this, this);
+
+    getLogger().info("MelonChat activado correctamente.");
+}
 
     @EventHandler
     public void onChat(AsyncChatEvent event) {
