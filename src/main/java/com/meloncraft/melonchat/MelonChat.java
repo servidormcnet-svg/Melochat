@@ -99,31 +99,33 @@ public final class MelonChat extends JavaPlugin implements Listener {
         );
     }
 
-    private String applyPlaceholders(Player player, String text) {
-
-        if (!Bukkit.getPluginManager()
-                .isPluginEnabled("PlaceholderAPI")) {
-            return text;
-        }
-
-        try {
-            Class<?> papi = Class.forName(
-                "me.clip.placeholderapi.PlaceholderAPI"
-            );
-
-            return (String) papi.getMethod(
-                "setPlaceholders",
-                Player.class,
-                String.class
-            ).invoke(null, player, text);
-
-        } catch (Exception e) {
-            getLogger().warning(
-                "Error de PlaceholderAPI: " + e.getMessage()
-            );
-            return text;
-        }
+    
+private String applyPlaceholders(Player player, String text) {
+    if (!Bukkit.getPluginManager()
+            .isPluginEnabled("PlaceholderAPI")) {
+        return text;
     }
+
+    try {
+        Class<?> papi = Class.forName(
+            "me.clip.placeholderapi.PlaceholderAPI"
+        );
+
+        java.lang.reflect.Method method = papi.getMethod(
+            "setPlaceholders",
+            Player.class,
+            String.class
+        );
+
+        return (String) method.invoke(null, player, text);
+
+    } catch (Exception e) {
+        getLogger().warning(
+            "Error procesando variables: " + e.getMessage()
+        );
+        return text;
+    }
+}  
 
     private String luckPermsMeta(Player player, String key) {
 
